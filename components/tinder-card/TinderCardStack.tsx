@@ -2,8 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { easeOutExpo } from "@/lib/easings.data";
-import { themeColors } from "@/lib/theme";
 import {
   TinderCardStackProps,
   SwipeDirection,
@@ -11,8 +9,9 @@ import {
   TinderCardData,
 } from "./types";
 import { TinderCard } from "./TinderCard";
+import { defaultEasings, defaultThemeColors, defaultConfig } from "./config";
 
-const defaultOffsetBoundary = 150;
+const defaultOffsetBoundary = defaultConfig.offsetBoundary;
 
 export function TinderCardStack<T extends TinderCardData>({
   cards,
@@ -32,7 +31,7 @@ export function TinderCardStack<T extends TinderCardData>({
     cardWrapperX: 0,
     buttonScaleLeft: 1,
     buttonScaleRight: 1,
-    backgroundColor: themeColors.gameSwipe.neutral,
+    backgroundColor: defaultThemeColors.gameSwipe.neutral,
   });
   const [isDragging, setIsDragging] = useState(false);
 
@@ -69,13 +68,13 @@ export function TinderCardStack<T extends TinderCardData>({
       opacity: 1,
       y: 0,
       scale: 1,
-      transition: { duration: 0.3, ease: easeOutExpo },
+      transition: { duration: 0.3, ease: defaultEasings.easeOutExpo },
     },
     upcoming: {
       opacity: 0.5,
       y: 67,
       scale: 0.9,
-      transition: { duration: 0.3, ease: easeOutExpo, delay: 0 },
+      transition: { duration: 0.3, ease: defaultEasings.easeOutExpo, delay: 0 },
     },
     remainings: {
       opacity: 0,
@@ -87,7 +86,7 @@ export function TinderCardStack<T extends TinderCardData>({
       x: direction === "left" ? -300 : 300,
       y: 40,
       rotate: direction === "left" ? -20 : 20,
-      transition: { duration: 0.3, ease: easeOutExpo },
+      transition: { duration: 0.3, ease: defaultEasings.easeOutExpo },
     },
   };
 

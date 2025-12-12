@@ -1,3 +1,5 @@
+import { ReactNode } from "react";
+
 export type SwipeDirection = "left" | "right";
 
 export type DragBoundary = "left" | "right" | null;
@@ -13,7 +15,7 @@ export interface TinderCardProps<T extends TinderCardData> {
   totalCards: number;
   isLast: boolean;
   onSwipe: (direction: SwipeDirection, data: T) => void;
-  renderCard: (data: T, index: number, totalCards: number) => React.ReactNode;
+  renderCard: (data: T, index: number, totalCards: number) => ReactNode;
   offsetBoundary?: number;
   dragElastic?: number;
 }
@@ -22,14 +24,14 @@ export interface TinderCardStackProps<T extends TinderCardData> {
   cards: T[];
   onSwipe: (direction: SwipeDirection, card: T, index: number) => void;
   onStackEmpty?: () => void;
-  renderCard: (data: T, index: number, totalCards: number) => React.ReactNode;
+  renderCard: (data: T, index: number, totalCards: number) => ReactNode;
   renderActions?: (props: {
     onSwipeLeft: () => void;
     onSwipeRight: () => void;
     leftButtonScale: number;
     rightButtonScale: number;
     isDragOffBoundary: DragBoundary;
-  }) => React.ReactNode;
+  }) => ReactNode;
   offsetBoundary?: number;
   dragElastic?: number;
   className?: string;

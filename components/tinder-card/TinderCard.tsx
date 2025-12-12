@@ -7,16 +7,16 @@ import {
   useTransform,
   useMotionValueEvent,
 } from "framer-motion";
-import { themeColors } from "@/lib/theme";
 import {
   TinderCardProps,
   SwipeDirection,
   DragBoundary,
   CardDrivenProps,
 } from "./types";
+import { defaultThemeColors, defaultConfig } from "./config";
 
-const defaultOffsetBoundary = 150;
-const defaultDragElastic = 0.06;
+const defaultOffsetBoundary = defaultConfig.offsetBoundary;
+const defaultDragElastic = defaultConfig.dragElastic.desktop;
 
 export function TinderCard<T extends { id: string | number }>({
   data,
@@ -44,7 +44,7 @@ export function TinderCard<T extends { id: string | number }>({
 
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768);
+      setIsMobile(window.innerWidth <= defaultConfig.breakpoints.mobile);
     };
     checkMobile();
     window.addEventListener("resize", checkMobile);
@@ -59,9 +59,9 @@ export function TinderCard<T extends { id: string | number }>({
   const outputActionScaleLeft = [3, 1, 0.3];
   const outputActionScaleRight = [0.3, 1, 3];
   const outputMainBgColor = [
-    themeColors.gameSwipe.left,
-    themeColors.gameSwipe.neutral,
-    themeColors.gameSwipe.right,
+    defaultThemeColors.gameSwipe.left,
+    defaultThemeColors.gameSwipe.neutral,
+    defaultThemeColors.gameSwipe.right,
   ];
 
   const drivenX = useTransform(x, inputX, outputX);
@@ -133,7 +133,11 @@ export function TinderCard<T extends { id: string | number }>({
   };
 
   const effectiveDragElastic =
-    dragElastic !== undefined ? dragElastic : isMobile ? 0.2 : defaultDragElastic;
+    dragElastic !== undefined
+      ? dragElastic
+      : isMobile
+      ? defaultConfig.dragElastic.mobile
+      : defaultDragElastic;
 
   return (
     <div className="relative w-full h-full">

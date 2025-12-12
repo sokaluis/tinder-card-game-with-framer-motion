@@ -6,5 +6,7 @@ export type {
   TinderCardStackProps,
   SwipeDirection,
   DragBoundary,
+  CardDrivenProps,
 } from "./types";
+export { defaultConfig, defaultThemeColors, defaultEasings } from "./config";
 
